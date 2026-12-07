@@ -1,0 +1,83 @@
+{
+  "name": "빠른폴더정리 일일 제안",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Seoul",
+    "saveDataSuccessExecution": "all"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "d6ee838b-6215-4c4a-9af0-8edb658d4758",
+      "name": "매일 오전 9시",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "647f2843-edd3-4233-8021-01726115f3b6",
+      "name": "수동 시연",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "http://api:8000/suggestions",
+        "options": {
+          "timeout": 660000
+        }
+      },
+      "id": "ba48bd27-2d00-4542-90b7-e8bfef39ab0c",
+      "name": "정리 제안 조회",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        280,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "매일 오전 9시": {
+      "main": [
+        [
+          {
+            "node": "정리 제안 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "수동 시연": {
+      "main": [
+        [
+          {
+            "node": "정리 제안 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

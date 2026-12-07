@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!requirements*.txt
+!api.py
+!organizer.py
+!document_search.py
+!ollama_client.py
