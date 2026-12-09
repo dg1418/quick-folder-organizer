@@ -6,39 +6,6 @@ services:
     volumes:
       - models:/root/.ollama
 
-  api:
-    build: .
-    environment:
-      OLLAMA_BASE_URL: http://ollama:11434
-      ORGANIZER_MODEL: ${ORGANIZER_MODEL-gemma3:1b}
-    ports:
-      - "127.0.0.1:8000:8000"
-    volumes:
-      - type: bind
-        source: ${ORGANIZER_INBOX:-./demo/inbox}
-        target: /data/inbox
-        read_only: true
-      - type: bind
-        source: ${ORGANIZER_REPOSITORY:-./demo/repository}
-        target: /data/repository
-        read_only: true
-    depends_on:
-      - ollama
-
-  n8n:
-    image: docker.n8n.io/n8nio/n8n
-    profiles: ["automation"]
-    environment:
-      GENERIC_TIMEZONE: Asia/Seoul
-      TZ: Asia/Seoul
-    ports:
-      - "127.0.0.1:5678:5678"
-    volumes:
-      - n8n_data:/home/node/.n8n
-    depends_on:
-      - api
-
 volumes:
   models:
     name: qfo-models
-  n8n_data:
